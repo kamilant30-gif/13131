@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ammama's Inti Ruchulu - Menu (Rustic)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importing Alkatra, Inter, and Playfair Display fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the rustic, earthy background */
+        .menu-bg {
+            background-color: #fcf8f0; /* Very light cream/paper color */
+            background-image: radial-gradient(#d3d0c7 1px, transparent 0);
+            background-size: 20px 20px; /* Subtle paper texture */
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #4a4a4a; 
+        }
+
+        /* Custom font for main titles */
+        .menu-title-font {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom font for the new subtitle */
+        .subtitle-font {
+            font-family: 'Alkatra', cursive;
+        }
+
+        .dotted-line {
+            flex-grow: 1;
+            margin: 0 1rem;
+            border-bottom: 2px dotted #8b5e3c; /* Rich brown color for dots */
+            transform: translateY(-4px); 
+        }
+    </style>
+</head>
+<body class="menu-bg">
+
+    <div class="container mx-auto p-4 md:p-8 lg:p-12">
+        <!-- Header - Cream Card with Deep Brown/Olive Text -->
+        <header class="text-center mb-12 p-8 rounded-xl shadow-xl bg-amber-50/90 backdrop-blur-sm border-b-4 border-red-900">
+            <h1 class="text-6xl md:text-8xl menu-title-font text-red-900 font-bold tracking-tight">
+                Ammama's Inti Ruchulu
+            </h1>
+            <p class="text-3xl md:text-4xl text-amber-900 italic mt-2 subtitle-font">
+                Homestyle Tastes by Lakshmi
+            </p>
+            <p class="text-lg md:text-xl text-amber-900 font-medium mt-1 subtitle-font">
+                RK Nagar, Malkajgiri
+            </p>
+        </header>
+
+        <!-- Menu Grid -->
+        <main id="menu-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Content will be injected here -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 pt-6 border-t border-amber-300 text-gray-500 text-sm">
+            All prices are for 1000gms unless otherwise stated. Subject to availability. <br>
+            We offer free deliveries within 5kms radius, beyond that customer has to bear the shipping charges. <br>
+            We undertake party orders as well. (min 3 days notice required) <br>
+            Snacks and Pickles are available for worldwide deliveries (shipping extra)
+        </footer>
+    </div>
+
+    <script>
+        const menuData = [
+            {
+                category: "Telangana Specialities",
+                description: "The heart of our kitchen: rich, flavorful regional favorites.",
+                items: [
+                    { name: "Raagi Sangati (3 pieces) (1000gm)", price: 180, detail: "Finger Millet Balls, a healthy staple." },
+                    { name: "Telangana Chicken Fry (1000gm)", price: 650, detail: "Spicy and dry, slow-cooked chicken." },
+                    { name: "Bagara Rice (1000gm)", price: 350, detail: "Aromatic spiced rice, perfect pairing." },
+                    { name: "Mutton Curry (1000gm)", price: 999, detail: "Tender mutton in a rich, traditional gravy." },
+                    { name: "Rayalseema Chicken Pulusu (1000gm)", price: 555, detail: "Tangy and sour chicken stew." },
+                    { name: "Boti Fry (1000gm)", price: 700, detail: "Crispy and spicy offal preparation." },
+                    { name: "Boti Curry (1000gm)", price: 700, detail: "A traditional curry made with offal." },
+                    { name: "Chicken Biryani (1000gm)", price: 450, detail: "Hyderabadi style dum biryani." }
+                ]
+            },
+            {
+                category: "Snack Items (1000gms)",
+                description: "Crunchy, flavorful tidbits sold by the kilo.",
+                items: [
+                    { name: "Murkulu", price: 400 },
+                    { name: "Butter Murkulu", price: 450 },
+                    { name: "Appalu", price: 400 },
+                    { name: "Corn Chudval", price: 300 },
+                ]
+            },
+            {
+                category: "Pickles (1000gms)",
+                description: "Intensely flavored, traditional meat and vegetable pickles.",
+                items: [
+                    { name: "Mutton Pickle", price: 2550, detail: "Spicy mutton chunks preserved in oil." },
+                    { name: "Chicken Pickle", price: 1550, detail: "Homestyle spicy chicken pickle." },
+                    { name: "Prawns Pickle", price: 1850, detail: "Zesty prawns pickle for seafood lovers." },
+                    { name: "Tomato Pickle", price: 650, detail: "Tangy and spicy sun-dried tomato pickle." },
+                ]
+            },
+            {
+                category: "Desserts (1000gms)",
+                description: "The sweet finishing touch to a perfect meal.",
+                items: [
+                    { name: "Kala Jamun", price: 450, detail: "Deep-fried milk dumplings, soaked in a sweet, cardamom-flavored sugar syrup" },
+                    { name: "Double Ka Meeta", price: 400, detail: "Soft milk bread soaked in a luscious saffron syrup, sprinkled with an array of dry fruits and a pinch of cardamom." },
+                    { name: "Kaddu ka Kheer", price: 400, detail: "Pumpkin pudding, slow-cooked in milk and nuts." },
+                ]
+            }
+        ];
+
+        const currencySymbol = '₹';
+
+        // Function to create an HTML element
+        function createElement(tag, classes = '', content = '') {
+            const el = document.createElement(tag);
+            el.className = classes;
+            if (content) el.innerHTML = content;
+            return el;
+        }
+
+        // Function to render the menu
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+
+            menuData.forEach(section => {
+                // Section Container (Card) - Light, warm background
+                const sectionCard = createElement(
+                    'div',
+                    'bg-amber-50 p-6 rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 border border-amber-200'
+                );
+
+                // Category Title - Deep red/brown
+                const title = createElement(
+                    'h2',
+                    'menu-title-font text-3xl font-extrabold text-red-800 mb-2 border-b-2 border-amber-700 pb-2',
+                    section.category
+                );
+                sectionCard.appendChild(title);
+
+                // Category Description - Warm brown text
+                const desc = createElement(
+                    'p',
+                    'text-sm italic text-amber-800 mb-6',
+                    section.description
+                );
+                sectionCard.appendChild(desc);
+
+                // Items List
+                section.items.forEach(item => {
+                    const itemWrapper = createElement(
+                        'div',
+                        'flex justify-between items-end py-3 border-b border-amber-100 last:border-b-0 group'
+                    );
+
+                    // Item Name and Detail (left side)
+                    const nameContainer = createElement('div', 'flex flex-col flex-shrink min-w-0 mr-2');
+                    const itemName = createElement(
+                        'span',
+                        'font-semibold text-lg text-gray-900 truncate',
+                        item.name
+                    );
+                    nameContainer.appendChild(itemName);
+
+                    if (item.detail) {
+                            const itemDetail = createElement(
+                                'span',
+                                'text-xs text-amber-700 mt-1',
+                                item.detail
+                            );
+                            nameContainer.appendChild(itemDetail);
+                    }
+
+                    itemWrapper.appendChild(nameContainer);
+
+                    // Dotted Line (Center)
+                    const line = createElement('div', 'dotted-line hidden sm:block');
+                    itemWrapper.appendChild(line);
+
+                    // Price (right side) - Deep olive/brown text
+                    const itemPrice = createElement(
+                        'span',
+                        'menu-title-font font-bold text-xl text-amber-900 flex-shrink-0 ml-2',
+                        currencySymbol + item.price.toLocaleString('en-IN')
+                    );
+                    itemWrapper.appendChild(itemPrice);
+                    
+                    sectionCard.appendChild(itemWrapper);
+                });
+
+                container.appendChild(sectionCard);
+            });
+        }
+
+        window.onload = renderMenu;
+    </script>
+</body>
+</html>
